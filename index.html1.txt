@@ -1,0 +1,110 @@
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大眾情人｜財富心理測驗</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f0f12;color:#fff;line-height:1.7}
+section{padding:60px 20px;max-width:900px;margin:auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#181818,#4b3b00,#181818)}
+h1{font-size:52px;margin:0;color:#f6d365}
+h2{color:#f6d365}
+.btn{display:inline-block;padding:14px 28px;border-radius:30px;background:#f6d365;color:#111;
+text-decoration:none;font-weight:bold;margin-top:20px}
+.card{background:#1d1d24;padding:20px;border-radius:16px;margin:18px 0}
+label{display:block;padding:8px}
+.result{display:none;padding:20px;background:#2a2a33;border-radius:15px;margin-top:20px}
+footer{text-align:center;padding:40px;background:#111}
+.small{opacity:.8}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>💰 大眾情人</h1>
+<p>一分鐘測出你的財富為什麼一直留不住？</p>
+<p>重新整理金錢能量，讓機會開始靠近你。</p>
+<a class="btn" href="#quiz">開始免費測驗</a>
+</section>
+
+<section id="quiz">
+<h2>財富心理測驗</h2>
+<div class="card">
+<p><b>Q1.</b> 收到100萬，你第一件事？</p>
+<label><input type="radio" name="q1" value="A"> 全部存起來</label>
+<label><input type="radio" name="q1" value="B"> 投資自己</label>
+<label><input type="radio" name="q1" value="C"> 幫助家人</label>
+<label><input type="radio" name="q1" value="D"> 去旅行</label>
+</div>
+
+<div class="card">
+<p><b>Q2.</b> 看到喜歡的東西？</p>
+<label><input type="radio" name="q2" value="A"> 太貴了</label>
+<label><input type="radio" name="q2" value="B"> 我值得</label>
+<label><input type="radio" name="q2" value="C"> 再等等</label>
+<label><input type="radio" name="q2" value="D"> 猶豫很久</label>
+</div>
+
+<button class="btn" onclick="calc()">查看結果</button>
+
+<div id="result" class="result"></div>
+</section>
+
+<section>
+<h2>為什麼努力卻沒有財富？</h2>
+<div class="card">
+<p>很多時候，不是能力不夠，而是：</p>
+<ul>
+<li>❌ 不敢收費</li>
+<li>❌ 不相信自己值得</li>
+<li>❌ 留不住財富</li>
+<li>❌ 看不到機會</li>
+</ul>
+<p>財富調頻不是讓錢從天上掉下來，而是協助整理你的金錢信念、財富流動與自我價值，讓你更容易接住屬於自己的機會。</p>
+</div>
+</section>
+
+<section>
+<h2>匿名回饋</h2>
+<div class="card">★★★★★<br>「做完財富調頻後，去買衣服居然抽到第二件一折，第一次覺得好運真的開始流動。」</div>
+<div class="card">★★★★★<br>「原本只是想試試看，結果刮刮樂中了2500元，也收到很多年沒拿過的紅包。」</div>
+<div class="card">★★★★★<br>「接到新的合作，收入變得更穩定，也更相信自己的價值。」</div>
+</section>
+
+<section>
+<h2>想知道你的財富真正卡在哪裡？</h2>
+<p>加入 LINE，預約一對一財富能量調頻。</p>
+<a class="btn" href="https://line.me/R/ti/p/@443laxva" target="_blank">加入 LINE：@443laxva</a>
+<p style="margin-top:25px;">IG：@268left</p>
+</section>
+
+<footer>
+<p>阿左｜靈擺占卜師 × 能量調頻</p>
+<p class="small">讓更多人在愛與豐盛中，看見真正的自己。</p>
+</footer>
+
+<script>
+function calc(){
+ let vals=[];
+ ["q1","q2"].forEach(q=>{
+ let e=document.querySelector('input[name="'+q+'"]:checked');
+ if(e) vals.push(e.value);
+ });
+ if(vals.length<2){alert("請先完成測驗");return;}
+ let count={A:0,B:0,C:0,D:0};
+ vals.forEach(v=>count[v]++);
+ let top=Object.keys(count).reduce((a,b)=>count[a]>count[b]?a:b);
+ let txt="";
+ if(top=="A") txt="<h3>你屬於：匱乏感型</h3><p>你不是賺不到，而是害怕失去。開始相信自己有能力再創造財富。</p>";
+ if(top=="B") txt="<h3>你屬於：自我價值型</h3><p>能力很好，但容易低估自己。提高配得感，是你的財富課題。</p>";
+ if(top=="C") txt="<h3>你屬於：過度付出型</h3><p>總是先照顧別人，也別忘了照顧自己的豐盛。</p>";
+ if(top=="D") txt="<h3>你屬於：行動力型</h3><p>機會很多，但容易猶豫。開始行動，財富才會開始流動。</p>";
+ let r=document.getElementById("result");
+ r.innerHTML=txt;
+ r.style.display="block";
+}
+</script>
+
+</body>
+</html>''')
